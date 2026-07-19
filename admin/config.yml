@@ -2,7 +2,7 @@ backend:
   name: github
   repo: BeldinodeAguiar/odete.git
   branch: main
-  base_url: https://odete.bliacs.workers.dev
+  base_url: https://odete.blliacs.workers.dev
 
 media_folder: "imagens"
 public_folder: "/imagens"
