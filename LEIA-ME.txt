@@ -3,7 +3,8 @@ LEIA-ME — Antes de publicar este projeto para um cliente novo
 
 Este projeto é um TEMPLATE. Antes de o publicares, tens de substituir
 os marcadores entre chavetas { } pelos valores reais do cliente.
-Se esqueceres algum, o painel/login não vai funcionar.
+Se esqueceres algum, o painel/login não vai funcionar, ou o site vai
+mostrar texto genérico em vez do nome do cliente.
 
 Valores FIXOS (já preenchidos neste template, iguais em todos os projetos):
   Utilizador GitHub: BeldinodeAguiar
@@ -17,11 +18,16 @@ Marcadores que MUDAM por cliente:
                               define o endereço final do site)
   {DEFINIR-NOME}          -> nome de login do ecrã do painel
   {DEFINIR-SENHA}         -> senha de login do ecrã do painel
+  {NOME-DO-SITE}          -> nome do negócio/cliente, mostrado no
+                              título do separador e no cabeçalho
 
 Ficheiros onde aparecem estes marcadores:
   - admin/config.yml     (repo, base_url)
   - wrangler.jsonc       (name)
   - admin/index.html     (NOME_CORRETO, SENHA_CORRETA)
+  - index.html           (title, h1)
+  - loja.html            (title, h1)
+  - servicos.html        (title, h1)
 
 Consulta "checklist-template.md" para o passo a passo completo e a
 ordem recomendada de preenchimento.
