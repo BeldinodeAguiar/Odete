@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meu site - servicos</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topo">
+    <h1>O meu site</h1>
+    <nav class="menu-topo">
+      <a href="index.html">Início</a>
+      <a href="loja.html">Loja</a>
+      <a href="servicos.html">Serviços</a>
+    </nav>
+  </header>
+
+  <main id="todas-as-seccoes"></main>
+
+  <div id="modal-item" class="modal escondido">
+    <div class="modal-caixa">
+      <button class="modal-fechar" id="modal-fechar">✕</button>
+      <div id="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox escondido">
+    <button class="lightbox-fechar" id="lightbox-fechar">✕</button>
+    <button class="lightbox-anterior" id="lightbox-anterior">‹</button>
+    <img id="lightbox-imagem" src="" alt="" />
+    <button class="lightbox-seguinte" id="lightbox-seguinte">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

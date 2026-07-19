@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Painel de edição</title>
+  <style>
+    body { margin:0; font-family: sans-serif; }
+    #ecra-login {
+      position: fixed; inset: 0; background:#1a1a1a; color:#fff;
+      display:flex; align-items:center; justify-content:center; flex-direction:column;
+      gap: 14px; padding: 20px; text-align:center;
+    }
+    #ecra-login h1 { font-size: 20px; margin:0; }
+    #ecra-login input {
+      padding: 10px 14px; border-radius: 6px; border:none; width: 250px; font-size: 15px;
+    }
+    #ecra-login button {
+      padding: 10px 20px; border-radius: 6px; border:none; background:#f2c94c; cursor:pointer; font-weight:bold;
+    }
+    #ecra-login .erro { color:#ff6b6b; font-size: 13px; height: 16px; }
+  </style>
+</head>
+<body>
+
+  <div id="ecra-login">
+    <h1>🔒 Painel de edição</h1>
+    <input type="text" id="campo-nome" placeholder="O teu nome" autocomplete="off" />
+    <input type="password" id="campo-senha" placeholder="Senha" autocomplete="off" />
+    <button id="botao-entrar">Entrar</button>
+    <p class="erro" id="mensagem-erro"></p>
+  </div>
+
+  <div id="app-decap" style="display:none;"></div>
+
+  <script>
+    // ⚠️ Isto é só uma barreira simples para uso local (proteção de "cortesia"),
+    // não é segurança a sério. Muda o NOME e a SENHA aqui quando quiseres.
+    var NOME_CORRETO = "Odete";
+    var SENHA_CORRETA = "Sami14mi11";
+    var MAX_TENTATIVAS = 3;
+    var MINUTOS_BLOQUEIO = 2;
+
+    // se já entraste antes neste navegador, não pede outra vez
+    if (localStorage.getItem("painel-autenticado") === "sim") {
+      iniciarPainel();
+    } else {
+      atualizarEstadoBloqueio();
+    }
+
+    document.getElementById("botao-entrar").addEventListener("click", tentarEntrar);
+    document.getElementById("campo-senha").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") tentarEntrar();
+    });
+
+    function agoraEmMs() {
+      return new Date().getTime();
+    }
+
+    function estaBloqueado() {
+      var fimBloqueio = parseInt(localStorage.getItem("painel-bloqueado-ate") || "0", 10);
+      return fimBloqueio > agoraEmMs();
+    }
+
+    function atualizarEstadoBloqueio() {
+      var botao = document.getElementById("botao-entrar");
+      var erro = document.getElementById("mensagem-erro");
+
+      if (!estaBloqueado()) {
+        botao.disabled = false;
+        return;
+      }
+
+      botao.disabled = true;
+      var intervalo = setInterval(function () {
+        var restanteMs = parseInt(localStorage.getItem("painel-bloqueado-ate") || "0", 10) - agoraEmMs();
+        if (restanteMs <= 0) {
+          clearInterval(intervalo);
+          botao.disabled = false;
+          erro.textContent = "";
+          localStorage.removeItem("painel-tentativas");
+          return;
+        }
+        var minutos = Math.floor(restanteMs / 60000);
+        var segundos = Math.floor((restanteMs % 60000) / 1000);
+        erro.textContent = "Demasiadas tentativas erradas. Tenta outra vez em " + minutos + "m " + segundos + "s.";
+      }, 1000);
+    }
+
+    function tentarEntrar() {
+      if (estaBloqueado()) return;
+
+      var nome = document.getElementById("campo-nome").value.trim();
+      var senha = document.getElementById("campo-senha").value;
+
+      if (nome === NOME_CORRETO && senha === SENHA_CORRETA) {
+        localStorage.removeItem("painel-tentativas");
+        localStorage.removeItem("painel-bloqueado-ate");
+        localStorage.setItem("painel-autenticado", "sim");
+        iniciarPainel();
+        return;
+      }
+
+      var tentativas = parseInt(localStorage.getItem("painel-tentativas") || "0", 10) + 1;
+      localStorage.setItem("painel-tentativas", tentativas);
+
+      var restantes = MAX_TENTATIVAS - tentativas;
+
+      if (restantes <= 0) {
+        var fimBloqueio = agoraEmMs() + MINUTOS_BLOQUEIO * 60000;
+        localStorage.setItem("painel-bloqueado-ate", fimBloqueio);
+        atualizarEstadoBloqueio();
+      } else {
+        document.getElementById("mensagem-erro").textContent =
+          "Nome ou senha incorretos. Tentativas restantes: " + restantes;
+      }
+    }
+
+    function iniciarPainel() {
+      document.getElementById("ecra-login").style.display = "none";
+      document.getElementById("app-decap").style.display = "block";
+
+      var script = document.createElement("script");
+      script.src = "/admin/decap-dist/decap-cms.js";
+      document.getElementById("app-decap").appendChild(script);
+    }
+  </script>
+
+</body>
+</html>

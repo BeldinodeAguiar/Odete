@@ -1,0 +1,27 @@
+LEIA-ME — Antes de publicar este projeto para um cliente novo
+================================================================
+
+Este projeto é um TEMPLATE. Antes de o publicares, tens de substituir
+os marcadores entre chavetas { } pelos valores reais do cliente.
+Se esqueceres algum, o painel/login não vai funcionar.
+
+Valores FIXOS (já preenchidos neste template, iguais em todos os projetos):
+  Utilizador GitHub: BeldinodeAguiar
+  Subdomínio Cloudflare: bliacs.workers.dev
+
+Marcadores que MUDAM por cliente:
+
+  {NOME-DO-REPOSITORIO}   -> nome do repositório GitHub deste projeto
+  {NOME-DO-PROJETO}       -> nome do projeto no Cloudflare (minúsculas,
+                              tem de bater certo com o repositório e
+                              define o endereço final do site)
+  {DEFINIR-NOME}          -> nome de login do ecrã do painel
+  {DEFINIR-SENHA}         -> senha de login do ecrã do painel
+
+Ficheiros onde aparecem estes marcadores:
+  - admin/config.yml     (repo, base_url)
+  - wrangler.jsonc       (name)
+  - admin/index.html     (NOME_CORRETO, SENHA_CORRETA)
+
+Consulta "checklist-template.md" para o passo a passo completo e a
+ordem recomendada de preenchimento.
