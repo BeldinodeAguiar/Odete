@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: BeldinodeAguiar/odete.git
+  repo: BeldinodeAguiar/odete
   branch: main
   base_url: https://odete.blliacs.workers.dev
 
